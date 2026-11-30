@@ -1,7 +1,4 @@
 """
-配套练习：labuladong「算法题常用技巧」
-https://labuladong.online/zh/programming-language/py/algo-tips/
-
 规则：每个函数只用 1~3 行代码写完，把 pass 删掉换成你的代码。
 运行：python algo_tips_practice.py   —— 每题会显示 ✓ 或 ✗，可以一题一题地做。
 """
@@ -13,21 +10,25 @@ from bisect import bisect_left
 # records 是 [(名字, 分数), ...]，按 分数从高到低 排；分数相同时按 名字字母顺序 排。
 # 返回排好序的新列表（不要改动原列表 → sorted 还是 .sort()？）
 def sort_students(records):
-    pass
+    return sorted(records,key=lambda x: (-x[1],x[0]))
+    
 
 
 # 练习 2：Counter + min 带 key
 # 返回字符串 s 中出现次数最多的字符；如果有并列，返回字母顺序最小的那个。
 # 例："bbaac" -> 'a'（a 和 b 都出现 2 次，a 更小）
 def most_frequent_char(s):
-    pass
+    cnt = Counter(s)
+    return min(cnt,key = lambda ch:(-cnt[ch],ch))
 
 
 # 练习 3：defaultdict(list)
 # 把单词按长度分组，返回 dict：{长度: [单词, ...]}，组内保持原来的顺序。
 # 例：["hi", "cat", "go", "dog"] -> {2: ["hi", "go"], 3: ["cat", "dog"]}
 def group_by_length(words):
-    pass
+    words = defaultdict(list)
+    for w 
+
 
 
 # 练习 4：min 带 key + 元组
@@ -69,6 +70,7 @@ if __name__ == "__main__":
     results = [
         _check("练习1 sort_students", sort_students, [
             ((original,), [("amy", 95), ("bob", 90), ("cat", 90)]),
+            (([("bob", 80), ("amy", 70), ("cat", 95)],), [("cat", 95), ("bob", 80), ("amy", 70)]),
         ]),
         _check("练习2 most_frequent_char", most_frequent_char, [
             (("bbaac",), "a"), (("hello",), "l"), (("z",), "z"),
