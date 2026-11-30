@@ -26,28 +26,32 @@ def most_frequent_char(s):
 # 把单词按长度分组，返回 dict：{长度: [单词, ...]}，组内保持原来的顺序。
 # 例：["hi", "cat", "go", "dog"] -> {2: ["hi", "go"], 3: ["cat", "dog"]}
 def group_by_length(words):
-    words = defaultdict(list)
-    for w 
+    groups = defaultdict(list)
+    for w in words:
+        groups[len(w)].append(w)
+    return groups
 
 
 
 # 练习 4：min 带 key + 元组
 # 返回 nums 中最接近 0 的数；如果距离相同（比如 -2 和 2），返回正数。
 def closest_to_zero(nums):
-    pass
+    return min(nums,key = lambda x: (abs(x),-x))
 
 
 # 练习 5：整除陷阱
 # 实现「向零取整」的整数除法：7/2 -> 3，-7/2 -> -3（注意：-7 // 2 等于 -4！）
 # 这个陷阱在 LeetCode 150「逆波兰表达式求值」里会遇到。
 def div_toward_zero(a, b):
-    pass
+    return int(a/b)
+
+    
 
 
 # 练习 6：bisect
 # sorted_nums 是升序列表，返回其中「严格小于 x」的元素个数，要求 O(log n)。
 def count_less_than(sorted_nums, x):
-    pass
+    return bisect_left(sorted_nums,x)
 
 
 # ---------------- 测试代码，不用改 ----------------
