@@ -11,3 +11,12 @@ for i in range(n):
 import sys
 input = sys.stdin.readline
 
+# 后面的代码跟之前完全一样
+n = int(input())
+for i in range(n):
+    a, b = map(int, input().split())
+    print(a + b)
+
+
+
+
