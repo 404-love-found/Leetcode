@@ -1,47 +1,77 @@
+#
+# @lc app=leetcode id=1 lang=python3
+# @lcpr version=30404
+#
+# [1] Two Sum
+#
+
+# @lc code=start
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        
+# @lc code=end
+
 """
-LeetCode 1. 两数之和 (Two Sum)
+You are given an array of integers `nums` and an integer `target`, return _indices of the two numbers such that they add up to `target`_.
 
-题目：
-    给定整数数组 nums 和整数 target，找出和为 target 的两个数，返回它们的下标。
-    每个输入只有一个答案；同一个元素不能用两次。
+You may assume that each input would have **_exactly_ one solution**, and you may not use the _same_ element twice.
 
-示例：
-    nums = [2, 7, 11, 15], target = 9  ->  [0, 1]   (因为 2 + 7 = 9)
+You can return the answer in any order.
 
-任务：
-    1. 先写 two_sum_brute（暴力解法），并在下面写出时间/空间复杂度
-    2. 再写 two_sum_hash（用 dict），目标是 O(n)
-    3. 运行本文件：python lc0001_two_sum.py ，看到 "全部通过" 就成功了
+**Example 1:**
 
-复杂度（自己填）：
-    暴力：时间 O(?)  空间 O(?)
-    哈希：时间 O(?)  空间 O(?)
+**Input:** `nums = [2,7,11,15], target = 9`
+
+**Output:** `[0,1]`
+
+**Explanation:**
+
+The sum of `nums[0]` and `nums[1]` is `2 + 7 = 9`, which equals the target. Therefore, the indices `[0, 1]` are returned.
+
+**Example 2:**
+
+**Input:** `nums = [3,2,4], target = 6`
+
+**Output:** `[1,2]`
+
+**Explanation:**
+
+The sum of `nums[1]` and `nums[2]` is `2 + 4 = 6`, which equals the target. Therefore, the indices `[1, 2]` are returned.
+
+**Example 3:**
+
+**Input:** `nums = [3,3], target = 6`
+
+**Output:** `[0,1]`
+
+**Explanation:**
+
+The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Therefore, the indices `[0, 1]` are returned.
+
+**Constraints:**
+
+-   `2 <= nums.length <= 10^4`
+-   `-10^9 <= nums[i] <= 10^9`
+-   `-10^9 <= target <= 10^9`
+-   **Only one valid answer exists.**
+
+**Follow-up:** Can you come up with an algorithm that is less than `O(n^2)` time complexity?
 """
 
 
-def two_sum_brute(nums, target):
-    # 提示：两层循环，j 从 i + 1 开始（为什么不是从 0 开始？）
-    pass
 
+#
+# @lcpr case=start
+# [2,7,11,15]\n9\n
+# @lcpr case=end
 
-def two_sum_hash(nums, target):
-    # 提示：一边遍历，一边把 "数值 -> 下标" 存进 dict
-    #       对当前的数 x，你需要找的另一半是什么？它在不在 dict 里？
-    pass
+# @lcpr case=start
+# [3,2,4]\n6\n
+# @lcpr case=end
 
+# @lcpr case=start
+# [3,3]\n6\n
+# @lcpr case=end
 
-# ---------------- 测试代码，不用改 ----------------
-if __name__ == "__main__":
-    tests = [
-        ([2, 7, 11, 15], 9, [0, 1]),
-        ([3, 2, 4], 6, [1, 2]),
-        ([3, 3], 6, [0, 1]),
-        ([-1, -2, -3, -4, -5], -8, [2, 4]),
-    ]
-    for func in (two_sum_brute, two_sum_hash):
-        for nums, target, expected in tests:
-            result = func(nums, target)
-            ok = result is not None and sorted(result) == expected
-            print(f"{func.__name__:15} nums={nums}, target={target} -> {result}  {'✓' if ok else '✗ 期望 ' + str(expected)}")
-            assert ok, "有测试没通过，检查一下上面打 ✗ 的那一行"
-    print("全部通过！")
+#
+
