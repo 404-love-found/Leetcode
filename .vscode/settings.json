@@ -1,6 +1,6 @@
 {
-    "python-envs.defaultEnvManager": "ms-python.python:conda",
-    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python-envs.defaultPackageManager": "ms-python.python:pip",
 
     // ===== 刷题练习：关闭代码提示 =====
     // 代码补全弹窗
@@ -21,5 +21,13 @@
     },
     "github.copilot.nextEditSuggestions.enabled": false,
     // 输入函数时弹出的参数提示
-    "editor.parameterHints.enabled": false
+    "editor.parameterHints.enabled": false,
+
+    // ===== labuladong 刷题插件：在插件里点题目时，打开 leetcode/hot100 里准备好的文件（带本地测试）=====
+    "labuladong-leetcode.filePath": {
+        "default": {
+            "folder": "leetcode/hot100",
+            "filename": "${id}.${kebab-case-name}.${ext}"
+        }
+    }
 }

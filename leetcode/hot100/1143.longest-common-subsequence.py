@@ -1,0 +1,74 @@
+#
+# @lc app=leetcode id=1143 lang=python3
+# @lcpr version=30404
+#
+# [1143] Longest Common Subsequence
+#
+
+# @lcpr-template-start
+from lctest import *  # 本地运行用（LeetCode 自带的库、ListNode/TreeNode、run_tests），不会被提交
+# @lcpr-template-end
+# @lc code=start
+class Solution:
+    def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+        
+# @lc code=end
+
+r"""
+Given two strings `text1` and `text2`, return _the length of their longest **common subsequence**._ If there is no **common subsequence**, return `0`.
+
+A **subsequence** of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
+
+-   For example, `"ace"` is a subsequence of `"abcde"`.
+
+A **common subsequence** of two strings is a subsequence that is common to both strings.
+
+**Example 1:**
+
+**Input:** text1 = "abcde", text2 = "ace" 
+**Output:** 3  
+**Explanation:** The longest common subsequence is "ace" and its length is 3.
+
+**Example 2:**
+
+**Input:** text1 = "abc", text2 = "abc"
+**Output:** 3
+**Explanation:** The longest common subsequence is "abc" and its length is 3.
+
+**Example 3:**
+
+**Input:** text1 = "abc", text2 = "def"
+**Output:** 0
+**Explanation:** There is no such common subsequence, so the result is 0.
+
+**Constraints:**
+
+-   `1 <= text1.length, text2.length <= 1000`
+-   `text1` and `text2` consist of only lowercase English characters.
+"""
+
+
+
+#
+# @lcpr case=start
+# "abcde"\n"ace"\n
+# @lcpr case=end
+
+# @lcpr case=start
+# "abc"\n"abc"\n
+# @lcpr case=end
+
+# @lcpr case=start
+# "abc"\n"def"\n
+# @lcpr case=end
+
+#
+
+if __name__ == "__main__":
+    # 直接运行本文件：用 LeetCode 官方示例检测上面的代码（可以照着格式自己加用例）
+    run_tests(Solution().longestCommonSubsequence, [
+        # text1, text2, 期望输出
+        ("abcde", "ace", 3),
+        ("abc", "abc", 3),
+        ("abc", "def", 0),
+    ])
