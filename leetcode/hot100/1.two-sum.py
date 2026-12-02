@@ -11,10 +11,13 @@ from lctest import *  # 本地运行用（LeetCode 自带的库、ListNode/TreeN
 # @lc code=start
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        for i in range(len(nums)):
-            for j in range(i+1,len(nums)):
-                if nums[i] + nums[j] == target:
-                    return [i,j]
+        seen = {}
+        for i,x in enumerate(nums):
+            need = target - x
+            if need in seen:
+                return [seen[need],i]
+            seen[x] =i
+        
 # @lc code=end
 
 r"""
