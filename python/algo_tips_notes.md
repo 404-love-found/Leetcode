@@ -163,3 +163,38 @@ for line in sys.stdin:
 print(*nums)                    # 1 2 3
 print(" ".join(map(str, nums))) # 和上面一样
 ```
+
+## 第 9 课 字符串 join 与字典 keys / values / items ⭐⭐⭐
+
+```python
+# join：把「字符串列表」拼成一个字符串，写法是 分隔符.join(列表)
+"".join(["a", "e", "t"])            # 'aet'：分隔符是空字符串，直接粘在一起
+"-".join(["a", "e", "t"])           # 'a-e-t'
+" ".join(["I", "love", "Python"])   # 'I love Python'
+
+# 列表里必须都是字符串，数字要先用 map(str, ...) 转成字符串
+" ".join(map(str, [1, 2, 3]))       # '1 2 3'
+" ".join([1, 2, 3])                 # TypeError: sequence item 0: expected str instance, int found
+
+# sorted 一个字符串，得到的是字母列表；要用 join 拼回字符串
+sorted("tea")                       # ['a', 'e', 't']
+"".join(sorted("tea"))              # 'aet'  ← LeetCode 49 拿它当字典的 key（列表不能当 key）
+```
+
+```python
+d = {"aet": ["eat", "tea", "ate"], "ant": ["tan", "nat"], "abt": ["bat"]}
+d.keys()                # dict_keys(['aet', 'ant', 'abt'])：所有 key
+d.values()              # dict_values([['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']])：所有 value
+d.items()               # dict_items([('aet', ['eat', 'tea', 'ate']), ...])：所有 (key, value) 对
+
+# values() 返回的不是普通列表，要用 list(...) 转一下
+list(d.values())        # [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]  ← LeetCode 49 的返回值
+
+# 同时遍历 key 和 value
+for k, v in d.items():
+    print(k, v)         # 打印 3 行：aet ['eat', 'tea', 'ate'] / ant ['tan', 'nat'] / abt ['bat']
+
+# 字典的 key 必须是不能修改的东西：字符串、数字、元组可以；列表、字典、Counter 不行
+{("a", "e", "t"): 1}    # 元组可以当 key
+{["a", "e", "t"]: 1}    # TypeError: unhashable type: 'list'
+```

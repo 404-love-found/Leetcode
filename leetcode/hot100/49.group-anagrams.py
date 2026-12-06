@@ -11,11 +11,14 @@ from lctest import *  # 本地运行用（LeetCode 自带的库、ListNode/TreeN
 # @lc code=start
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        groups = []
+        group = defaultdict(list)
         for word in strs:
-            found = False
-            if Counter() == Counter:
-                return()
+            key = "".join(sorted(word))
+            group[key].append(word)
+        return list(group.values())
+
+
+        
         
 # @lc code=end
 
