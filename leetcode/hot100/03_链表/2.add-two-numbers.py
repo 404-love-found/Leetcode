@@ -16,6 +16,8 @@ from lctest import *  # 本地运行用（LeetCode 自带的库、ListNode/TreeN
 #         self.next = next
 class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+        p = ListNode(-1)
+        dummy = p
         
 # @lc code=end
 
