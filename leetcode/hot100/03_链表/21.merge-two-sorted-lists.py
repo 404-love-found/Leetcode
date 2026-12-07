@@ -16,7 +16,29 @@ from lctest import *  # 本地运行用（LeetCode 自带的库、ListNode/TreeN
 #         self.next = next
 class Solution:
     def mergeTwoLists(self, list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
-        
+        dummy = ListNode(-1)#创造虚拟结点
+        p = dummy
+        p1 = list1
+        p2 = list2
+        while p1 is not None and p2 is not None:
+            #比较p1,p2
+            if p1.val > p2.val:
+                p.next = p2
+                p2 = p2.next
+            else:
+                p.next = p1
+                p1 = p1.next
+            p = p.next
+
+        if p1 is not None:
+                p.next = p1
+        if p2 is not None:
+                p.next = p2
+
+        return dummy.next
+
+
+
 # @lc code=end
 
 r"""
