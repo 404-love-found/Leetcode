@@ -18,11 +18,20 @@ class Solution:
     def addTwoNumbers(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
         dummy = ListNode(-1)
         p = dummy
-        p1 =l1
-        p2 =l2
-        while p1 is None and p2 is None:
-            p.val = p1.val + p2.val
-            p.next = p
+        p1 = l1
+        p2 = l2
+        carry = 0  # 上一位产生的进位
+        while p1 is not None or p2 is not None or carry:
+            total = carry
+            if p1 is not None:
+                total += p1.val
+                p1 = p1.next
+            if p2 is not None:
+                total += p2.val
+                p2 = p2.next
+
+            carry = total // 10
+            p.next = ListNode(total % 10)  # 新建结果节点，接到尾部
             p = p.next
         return dummy.next
 
